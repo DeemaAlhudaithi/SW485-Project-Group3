@@ -101,7 +101,7 @@ Note: the app uses the `requirements.txt` in the repository root.
   (core indicators first, the rest under "Advanced options"; initial values are the training-data medians).
 - **Confidence metrics:** a risk gauge showing the estimated diabetes probability, the referral threshold, and the screening result.
 - **Risk segment:** the patient's cluster, its description, its size and its diabetic rate.
-- **Key driver chart:** XGBoost feature importance.
+- **Key driver chart:** global XGBoost feature importance (the same for every patient, not a patient-specific explanation).
 - **Scenario analysis:** a "what if" tab that compares the current risk with the risk after changing selected factors, and shows which single change lowers the risk most.
 - **Executive Overview (KPIs):** system-performance indicators (share of at-risk people detected, share referred, missed cases, correct referrals) with an adjustable referral threshold.
 - **AI-generated summary:** a plain-language explanation produced by the GenAI component.

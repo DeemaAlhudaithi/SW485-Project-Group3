@@ -50,40 +50,41 @@ GENAI_FALLBACK = (
 _MODEL = joblib.load(_ROOT / "Supervised_Learning" / "models" / "xgboost_model.joblib")
 
 
-# Same wording as PROMPT_TEMPLATE_1 in Generative_AI/Phase2_Generative_AI.ipynb (keep in sync).
+# Same wording as Template 1 in Generative_AI/Phase2_Generative_AI.ipynb, section 3 (keep in sync).
 PROMPT_TEMPLATE_1 = """
+# Role
 You are an assistant for a healthcare screening decision-support system.
+You explain the outputs of existing machine learning models for one individual patient.
 
-Your role is to explain outputs produced by existing machine learning models.
-Do not make an independent medical diagnosis.
-Do not introduce facts that are not supported by the provided information.
+# Rules
+- Do not make an independent medical diagnosis or describe the result as confirmed.
+- Use only the information inside <patient_data>. Do not add facts that are not given.
+- Do not name specific tests, referrals, medications or symptoms; suggest only general follow-up with a healthcare professional.
+- Never use "you" or "your"; always write "the patient".
+- Describe the screening result exactly as given; do not rephrase it as an action the patient received.
+- State the probability value in the Screening Summary.
+- Write the contributing indicators in plain words.
+- Distinguish clearly between the individual screening probability and the cluster-level profile.
+- Use clear, non-technical language.
+- Use the section titles exactly as numbered below, in plain text without bold formatting.
+- In "Suggested Follow-up Considerations", do not introduce any new action. Only restate the follow-up implied by the provided screening result in clear language.
 
-Patient screening information:
 
-Supervised model output:
+# Patient data
+<patient_data>
 - Screening result: {prediction}
-- Prediction confidence: {probability}
-
-Key contributing indicators:
-{top_features}
-
-Clustering output:
+- Probability of a positive screening result: {probability}
+- Key contributing indicators: {top_features}
 - Risk segment: {cluster_segment}
 - Cluster profile: {cluster_profile}
+</patient_data>
 
-Generate a concise individual patient briefing with these sections:
-
+# Output format
+Write a briefing of under 180 words with exactly these sections, and no extra text before or after:
 1. Screening Summary
 2. Key Contributing Indicators
 3. Risk Segment Context
 4. Suggested Follow-up Considerations
-
-Requirements:
-- Use clear, non-technical language.
-- Do not describe the result as a confirmed diagnosis.
-- Do not invent medical information.
-- Clearly distinguish the individual prediction confidence from the cluster-level profile.
-- Keep the response concise and suitable for decision support.
 """
 
 GENAI_MODEL = "openai/gpt-oss-20b"          # same model as the GenAI notebook (served by Groq)
@@ -124,13 +125,13 @@ def get_genai_text(risk_probability: float, cluster_name: str, cluster_descripti
         client = OpenAI(api_key=api_key, base_url=GENAI_BASE_URL, timeout=30)
         prompt = PROMPT_TEMPLATE_1.format(
             prediction=("Further clinical assessment recommended"
-                        if risk_probability >= THRESHOLD else "Lower screening concern"),
+                        if risk_probability >= THRESHOLD else "Routine follow-up"),
             probability=f"{risk_probability:.0%}",
             top_features=_top_features(),
             cluster_segment=cluster_name,
             cluster_profile=cluster_description,
         )
-        response = client.responses.create(model=GENAI_MODEL, input=prompt)
+        response = client.responses.create(model=GENAI_MODEL, input=prompt, temperature=0.2)
         return response.output_text or GENAI_FALLBACK
     except Exception:
         return GENAI_FALLBACK

@@ -93,9 +93,9 @@ with tab_patient:
     with c2:
         # Screening result in a coloured box so the full text is always visible
         if res["high_risk"]:
-            st.error("**Screening result:** Refer for check-up")
+            st.error("**Screening result:** Further clinical assessment recommended")
         else:
-            st.success("**Screening result:** Lower concern")
+            st.success("**Screening result:** Routine follow-up")
         m1, m2 = st.columns(2)
         m1.metric("Risk probability", f"{pct:.1f}%")
         m2.metric("Diabetic rate in segment", f"{res['cluster_diabetic_pct']:.1f}%")
