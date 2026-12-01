@@ -11,6 +11,7 @@ Run the app from the repository root folder.
 """
 
 import os
+import threading
 from pathlib import Path
 
 import joblib
@@ -89,6 +90,13 @@ Write a briefing of under 180 words with exactly these sections, and no extra te
 
 GENAI_MODEL = "openai/gpt-oss-20b"          # same model as the GenAI notebook (served by Groq)
 GENAI_BASE_URL = "https://api.groq.com/openai/v1"
+GENAI_TEMPERATURE = 0.2                     # same setting used in all notebook tests
+
+# Cache of successful LLM answers, keyed by the final prompt text (failures are never cached).
+# Streamlit reruns the script on every widget change; without this, each rerun would call Groq.
+_GENAI_CACHE = {}
+_GENAI_CACHE_LOCK = threading.Lock()
+_GENAI_CACHE_MAX = 256
 
 
 def _get_api_key():
@@ -118,11 +126,6 @@ def get_genai_text(risk_probability: float, cluster_name: str, cluster_descripti
                    patient: dict) -> str:
     """Fill Prompt Template 1 and call the LLM. Any failure returns GENAI_FALLBACK."""
     try:
-        api_key = _get_api_key()
-        if not api_key:
-            return GENAI_FALLBACK
-        from openai import OpenAI
-        client = OpenAI(api_key=api_key, base_url=GENAI_BASE_URL, timeout=30)
         prompt = PROMPT_TEMPLATE_1.format(
             prediction=("Further clinical assessment recommended"
                         if risk_probability >= THRESHOLD else "Routine follow-up"),
@@ -131,8 +134,27 @@ def get_genai_text(risk_probability: float, cluster_name: str, cluster_descripti
             cluster_segment=cluster_name,
             cluster_profile=cluster_description,
         )
-        response = client.responses.create(model=GENAI_MODEL, input=prompt, temperature=0.2)
-        return response.output_text or GENAI_FALLBACK
+        with _GENAI_CACHE_LOCK:
+            cached = _GENAI_CACHE.get(prompt)
+        if cached:
+            return cached
+
+        api_key = _get_api_key()
+        if not api_key:
+            return GENAI_FALLBACK
+        from openai import OpenAI
+        client = OpenAI(api_key=api_key, base_url=GENAI_BASE_URL, timeout=30)
+        response = client.responses.create(
+            model=GENAI_MODEL, input=prompt, temperature=GENAI_TEMPERATURE
+        )
+        text = (response.output_text or "").strip()
+        if not text:
+            return GENAI_FALLBACK
+        with _GENAI_CACHE_LOCK:
+            if len(_GENAI_CACHE) >= _GENAI_CACHE_MAX:
+                _GENAI_CACHE.clear()
+            _GENAI_CACHE[prompt] = text
+        return text
     except Exception:
         return GENAI_FALLBACK
 
