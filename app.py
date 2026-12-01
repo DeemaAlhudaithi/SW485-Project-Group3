@@ -2,7 +2,7 @@
 app.py — Streamlit dashboard (Phase 2, Part C).
 Run from the repository root:  streamlit run app.py
 """
-
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -26,7 +26,18 @@ SEGMENT_COLORS = {"Low risk": "#2E7D32", "Moderate risk": "#F9A825", "High risk"
 
 def yes_no(label, key, default=False):
     return int(st.checkbox(label, value=default, key=key))
-
+def format_briefing(text):
+    """Show the plain-text briefing (4 numbered sections) with one line per paragraph."""
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    out = []
+    for ln in lines:
+        if re.match(r"^\d\.\s", ln):
+            out.append(f"**{ln}**")
+        elif ln.startswith(("- ", "* ")):
+            out.append("• " + ln[2:])
+        else:
+            out.append(ln)
+    return "\n\n".join(out)
 
 st.title("🩺 Diabetes Risk Screening Dashboard")
 st.caption("Screening aid based on CDC BRFSS 2015 data. Not a medical diagnosis.")
@@ -124,7 +135,10 @@ with tab_patient:
                    "not the cause for this individual.")
     with right:
         st.subheader("AI-generated summary")
-        st.info(res["genai_text"])
+        st.info(format_briefing(res["genai_text"]))
+st.caption("The key indicators in the summary are the model's global top features, the same "
+           "for every patient, not an explanation specific to this patient. "
+           "AI-generated text must be reviewed by a person.")
 
 # ---------------- Tab 2: Scenario Analysis ----------------
 def risk_of(patient):
