@@ -93,7 +93,7 @@ with tab_patient:
     with c1:
         gauge = go.Figure(go.Indicator(
             mode="gauge+number", value=pct, number={"suffix": "%"},
-            title={"text": "Estimated diabetes risk"},
+            title={"text": "Estimated positive screening probability"},
             gauge={"axis": {"range": [0, 100]}, "bar": {"color": "#37474F"},
                    "steps": [{"range": [0, thr], "color": "#C8E6C9"},
                              {"range": [thr, 100], "color": "#FFCDD2"}],
@@ -176,7 +176,7 @@ with tab_scenario:
              delta=f"{scenario_risk - current_risk:+.1f} points", delta_color="inverse")
        
 
-    st.subheader("Which single change lowers this patient's risk the most?")
+    st.subheader("Which scenario produces the largest predicted risk reduction?")
     changes = {
         "Lower BMI by 5": {"BMI": max(13.0, bmi - 5)},
         "Control blood pressure": {"HighBP": 0},
@@ -201,7 +201,7 @@ with tab_scenario:
         st.plotly_chart(imp_bar, width="stretch")
     else:
         st.info("None of these changes apply to this patient's current values.")
-    st.caption("These are model-based estimates for decision support, not proven medical effects.")
+    st.caption("Model-based what-if estimates for decision support, not proven medical effects or causal advice.")
 # ---------------- Tab 3: Executive Overview ----------------
 @st.cache_data
 def load_test_results():
