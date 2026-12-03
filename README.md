@@ -99,10 +99,10 @@ Note: the app uses the `requirements.txt` in the repository root.
 ### Visual Analytics Integration
 - **Scenario sliders and inputs:** all 21 health indicators can be adjusted in the sidebar
   (core indicators first, the rest under "Advanced options"; initial values are the training-data medians).
-- **Confidence metrics:** a risk gauge showing the estimated diabetes probability, the referral threshold, and the screening result.
+- **Confidence metrics:** a risk gauge showing the estimated positive screening probability, the referral threshold, and the screening result.
 - **Risk segment:** the patient's cluster, its description, its size and its diabetic rate.
 - **Key driver chart:** global XGBoost feature importance (the same for every patient, not a patient-specific explanation).
-- **Scenario analysis:** a "what if" tab that compares the current risk with the risk after changing selected factors, and shows which single change lowers the risk most.
+- **Scenario analysis:** a "what if" tab that compares the model's prediction for the current inputs with its prediction under selected changes, and shows which scenario gives the largest predicted reduction.
 - **Executive Overview (KPIs):** system-performance indicators (share of at-risk people detected, share referred, missed cases, correct referrals) with an adjustable referral threshold.
 - **AI-generated summary:** a plain-language explanation produced by the GenAI component.
 
