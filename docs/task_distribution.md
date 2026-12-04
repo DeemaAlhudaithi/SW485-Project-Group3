@@ -90,8 +90,7 @@ All six members: Deema, Lina, Dana, Nouf, Dalia, and Lamia.
 ### Member 4 — Generative AI: Template 2 (Dana Aldhalaan)
 - Design and document Prompt Template 2 (Individual Executive Risk Summary).
 - Test it with the same three cases and save the outputs.
-- `prompt_design_rationale.md`, integration plan, ethics and limitations: [confirm]
-
+- `prompt_design_rationale.md`, analysis, best prompt selection, integration plan, ethics and limitations in `Phase2_Generative_AI.ipynb`.
 ### Member 5 — Integration + Deployment (Lina Almarouti)
 - Build `pipeline.py`: `predict_patient()` links the XGBoost risk probability, the cluster segment and the GenAI briefing, using the screening threshold 0.35.
 - Connect the final GenAI template (Template 1, temperature 0.2) and add caching of the LLM calls.
