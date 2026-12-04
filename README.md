@@ -74,8 +74,10 @@ SW485-Project-Group3/
 │   └── cluster_profiles.json
 ├── Generative_AI/                       # Phase 2, Part B: prompt templates
 │   ├── Phase2_Generative_AI.ipynb
+│   ├── requirements.txt
+│   ├── docs/
+│   │   └── prompt_design_rationale.md
 │   └── example_outputs/
-└── docs/
 ```
 
 ## Literature Check
