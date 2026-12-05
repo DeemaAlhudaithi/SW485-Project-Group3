@@ -27,14 +27,8 @@ In Phase 1, I was responsible for training the XGBoost model as part of the supe
 
 In Phase 2, I worked with Lina on the dashboard and integration of the project components. This helped me understand how the different parts of the system connect together and how machine learning results can be presented clearly in a final interface.
 
-What I Learned
+**What I Learned.** Through both phases, I gained practical experience in model training, evaluation, and system integration.
 
-Through both phases, I gained practical experience in model training, evaluation, and system integration.
+**Challenges.** One of the main challenges was ensuring that the different components worked correctly together.
 
-Challenges
-
-One of the main challenges was ensuring that the different components worked correctly together.
-
-Collaboration
-
-Working closely with the team helped us solve integration issues more efficiently and keep the project organized.
+**Collaboration.** Working closely with the team helped us solve integration issues more efficiently and keep the project organized.
