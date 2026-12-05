@@ -11,7 +11,15 @@ In Phase 2, I worked with Lamia on the dashboard and the integration. My main ta
 **Collaboration.** Clear role splits and regular checks with Lamia and the GenAI team saved time.
 
 ## Deema
-_To be added by Deema._
+In Phase 1, I was the coordinator. I set up the repository structure and the README, wrote the problem statement and the dataset justification, reviewed the notebooks for consistency, and built the model comparison notebook (`Phase1_Supervised_Learning.ipynb`) that led to the final model choice.
+
+In Phase 2, I worked with Dalia on unsupervised learning. I prepared the data for clustering (target removal and scaling), implemented K-Means and chose the number of clusters, wrote the integration strategy, and provided the shared files (`cluster_interface.py`, `cluster_model.joblib`, `cluster_profiles.json`) that the GenAI and dashboard parts use.
+
+**What I learned.** I learned that choosing the number of clusters is not only a metric decision. The elbow was not clear and the Silhouette score was highest at k = 2, but k = 3 gave groups that match low, moderate and high triage priority, so domain meaning decided the final choice. I also learned to fit the scaler and the clustering model on the training split only, so that the before/after comparison with the Phase 1 model stays fair.
+
+**Challenges.** Most features are binary, so K-Means distances are only approximate and the clusters overlap (low Silhouette). Adding the cluster label to XGBoost made almost no difference, which was surprising at first. It led us to use the clusters as context for the dashboard and the GenAI briefing instead of as a model feature. As coordinator, keeping six notebooks consistent in structure and wording took more time than expected.
+
+**Collaboration.** Sharing one data preparation and one evaluation function with Dalia meant that both algorithms were compared on identical data. Agreeing early on the format of `cluster_interface.py` made it easy for the GenAI and dashboard members to use our results.
 
 ## Dalia
 _To be added by Dalia._
