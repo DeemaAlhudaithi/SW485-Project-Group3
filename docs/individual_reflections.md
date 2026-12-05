@@ -1,6 +1,8 @@
 # Individual Reflections
 ## Lina
-In Phase 1 I worked on the exploratory data analysis and the results visualizations (distributions, correlations, class balance, and model comparison charts). In Phase 2 I worked with Lamia on the dashboard and the integration. My main task was `pipeline.py`, which connects the XGBoost model, the cluster interface and the GenAI briefing, and then deploying the app on Streamlit Community Cloud.
+In Phase 1, I worked on the exploratory data analysis and the results visualizations (distributions, correlations, class balance, and model comparison charts).
+
+In Phase 2, I worked with Lamia on the dashboard and the integration. My main task was `pipeline.py`, which connects the XGBoost model, the cluster interface and the GenAI briefing, and then deploying the app on Streamlit Community Cloud.
 
 **What I learned.** I learned that integration is mostly about agreeing on inputs and outputs early. Once the team fixed the 21 features and the 0.35 referral threshold, the pieces fitted together. I also learned how to keep an API key out of the repository by using Streamlit Secrets, and why caching LLM responses matters when a UI reruns on every interaction.
 
