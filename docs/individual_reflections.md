@@ -25,7 +25,17 @@ In Phase 2, I worked with Dalia on unsupervised learning. I prepared the data fo
 _To be added by Dalia._
 
 ## Dana
-_To be added by Dana._
+In Phase 1, I was responsible for the preprocessing and data pipeline. I cleaned the dataset, scaled the features, split it into training and test sets, and produced `preprocessed_data.csv`, which the team used to train and compare the supervised models.
+
+In Phase 2, I worked on the Generative AI component with Nouf. I designed Prompt Template 2, built the testing framework (quantitative metrics and a simulated reviewer), and wrote the qualitative and quantitative analysis of the two templates (Sections 17–20 of `Phase2_Generative_AI.ipynb`). Nouf and I shared the selection of Template 1, the integration plan, and the ethical considerations and limitations. I also wrote `prompt_design_rationale.md`.
+
+**What I learned.** This project gave me a much fuller understanding of the whole machine learning process: starting from the data and the exploratory analysis, through preprocessing and model training, to comparing and testing the results, and finally connecting the model to a Generative AI component and a dashboard. Working on the preprocessing showed me how much it matters for the final results: models can only learn well when we give them clean, ready, and consistent data, and mistakes at this stage affect everything after it. I also learned which problems we should look for in the data (such as missing values, duplicates, features on different scales, and unbalanced classes) and how to handle them (for example by cleaning, scaling, and splitting the data correctly before training).
+
+In Phase 2, I learned that a prompt should be judged by reading its outputs against its own rules, not only by scores. Both templates received high scores from the automated reviewer, but reading the outputs showed that Template 2 added actions that were not in the screening result (for example, a referral and a management plan), while Template 1 only restated the screening result. I also learned that LLM outputs vary between runs even at a low temperature, so the numbers have to be reported together with this limitation.
+
+**Challenges.** In the preprocessing, there is often more than one possible solution, and people disagree about which one is right. For every decision I made, I tried to find a justification and to research whether it was the best choice for our situation, instead of applying a default step. In the prompt templates, the challenge was finding the best way to write the prompts (prompt engineering) so that the output stays clear and follows the rules. The outputs also changed from run to run, which made it hard to compare the templates fairly, and the Groq API returned rate-limit errors during testing, so we added retries. Finally, the top indicators passed to the prompt are global model feature importances, so both templates sometimes described them as the patient's own conditions. Because the margin between the templates was small and each case was run once, we documented this limitation in the notebook instead of presenting the result as final proof.
+
+**Collaboration.** Splitting the work with Nouf (Template 1 design on her side, testing and analysis on mine) and agreeing on the same three test cases made the two templates directly comparable. Team review of the prompt and the integration code kept the notebook and `pipeline.py` consistent.
 
 ## Nouf
 
