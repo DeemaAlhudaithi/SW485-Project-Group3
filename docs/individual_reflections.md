@@ -22,26 +22,18 @@ In Phase 2, I worked with Dalia on unsupervised learning. I prepared the data fo
 **Collaboration.** Sharing one data preparation and one evaluation function with Dalia meant that both algorithms were compared on identical data. Agreeing early on the format of `cluster_interface.py` made it easy for the GenAI and dashboard members to use our results.
 
 
+
 ## Dalia
 
-In Phase 1, I worked on implementing and evaluating the Random Forest model, including hyperparameter tuning and feature importance analysis.
+**Phase 1.** In Phase 1, I worked on implementing and evaluating the Random Forest model, including hyperparameter tuning and feature importance analysis.
 
-In Phase 2, I implemented GMM, selected the number of components using BIC, and compared its performance with K-Means using different evaluation metrics. I also developed a reusable cluster profiling function, created visualizations, and analysed the cluster characteristics.
+**Phase 2.** In Phase 2, I implemented GMM and explored the number of components using BIC. I evaluated its performance using different clustering metrics and compared the results with K-Means. I also developed a reusable cluster profiling function, created visualizations, and analysed the characteristics of the clusters. Finally, I prepared the cluster profiles and descriptions in `cluster_profiles.json` for the GenAI and dashboard components.
 
-Additionally, I prepared cluster profiles and output files for integration with the GenAI and dashboard components.
+**What I learned.** I learned how to apply GMM to real-world data, select the number of clusters, and interpret clustering results. I also learned that evaluation metrics alone are not enough to determine the best clustering algorithm, especially when clusters have imbalanced sizes.
 
-### What I Learned
+**Challenges.** One of the main challenges was that GMM had singular covariance matrices because most features were binary, which required using regularization (`reg_covar`). Another challenge was the imbalanced cluster sizes and the difficulty of selecting the number of components because the BIC score kept decreasing. Comparing GMM with K-Means helped us understand these limitations and select the more interpretable solution.
 
-I learned how to implement and evaluate clustering algorithms, interpret unsupervised learning results, and understand why evaluation metrics alone are not sufficient to select the best model.
-
-### Challenges
-
-One of the main challenges was selecting the number of GMM components, handling singular covariance matrices, and dealing with imbalanced cluster sizes. I addressed these challenges through regularization, model comparison, and cluster profiling.
-
-
-### Collaboration
-
-I collaborated with Deema on comparing GMM and K-Means using a shared evaluation approach. I also developed reusable cluster profiles and descriptions, and coordinated the output format to support integration with the GenAI and dashboard components.
+**Collaboration.** Working with Deema on comparing GMM and K-Means using a shared evaluation approach ensured that both algorithms were evaluated consistently. I also developed reusable cluster profiles and descriptions, and coordinated the output format to help the GenAI and dashboard members use our results.
 
 
 ## Dana
