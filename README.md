@@ -78,6 +78,9 @@ SW485-Project-Group3/
 │   ├── docs/
 │   │   └── prompt_design_rationale.md
 │   └── example_outputs/
+└── docs/
+    ├── task_distribution.md             # task distribution per phase
+    └── individual_reflections.md        # individual reflections of the 6 members
 ```
 
 ## Literature Check
