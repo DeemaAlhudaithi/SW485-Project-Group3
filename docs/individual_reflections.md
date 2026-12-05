@@ -21,14 +21,29 @@ In Phase 2, I worked with Dalia on unsupervised learning. I prepared the data fo
 
 **Collaboration.** Sharing one data preparation and one evaluation function with Dalia meant that both algorithms were compared on identical data. Agreeing early on the format of `cluster_interface.py` made it easy for the GenAI and dashboard members to use our results.
 
+
 ## Dalia
-In Phase 1, I worked on the Random Forest model: selecting and justifying it, tuning its hyperparameters, evaluating it, and analysing its feature importance. In Phase 2, I worked on the Gaussian Mixture Model (GMM) clustering and compared it with the K-Means results.
 
-**What I learned.** I learned how different clustering algorithms make different assumptions about the shape of the clusters, and how to compare them with metrics such as the Silhouette score and the Davies-Bouldin index. I also learned that a clustering result is only useful when its clusters are profiled and connected to the decision-support system.
+In Phase 1, I worked on implementing and evaluating the Random Forest model, including hyperparameter tuning and feature importance analysis.
 
-**Challenges.** Choosing the number of clusters was not straightforward, because the metrics did not always agree with each other and with how easy the groups were to interpret. Clustering also has no ground truth, so we judged the results through profiling and the comparison between the two algorithms.
+In Phase 2, I implemented GMM, selected the number of components using BIC, and compared its performance with K-Means using different evaluation metrics. I also developed a reusable cluster profiling function, created visualizations, and analysed the cluster characteristics.
 
-**Collaboration.** Agreeing on a shared interface (`assign_cluster` and `get_segment_info`) made it easy for the clustering work to be connected to the final pipeline.
+Additionally, I prepared cluster profiles and output files for integration with the GenAI and dashboard components.
+
+### What I Learned
+
+I learned how to implement and evaluate clustering algorithms, interpret unsupervised learning results, and understand why evaluation metrics alone are not sufficient to select the best model.
+
+### Challenges
+
+One of the main challenges was selecting the number of GMM components, handling singular covariance matrices, and dealing with imbalanced cluster sizes. I addressed these challenges through regularization, model comparison, and cluster profiling.
+
+
+### Collaboration
+
+I collaborated with Deema on comparing GMM and K-Means using a shared evaluation approach. I also developed reusable cluster profiles and descriptions, and coordinated the output format to support integration with the GenAI and dashboard components.
+
+
 ## Dana
 In Phase 1, I was responsible for the preprocessing and data pipeline. I cleaned the dataset, scaled the features, split it into training and test sets, and produced `preprocessed_data.csv`, which the team used to train and compare the supervised models.
 
