@@ -22,8 +22,13 @@ In Phase 2, I worked with Dalia on unsupervised learning. I prepared the data fo
 **Collaboration.** Sharing one data preparation and one evaluation function with Dalia meant that both algorithms were compared on identical data. Agreeing early on the format of `cluster_interface.py` made it easy for the GenAI and dashboard members to use our results.
 
 ## Dalia
-_To be added by Dalia._
+In Phase 1, I worked on the Random Forest model: selecting and justifying it, tuning its hyperparameters, evaluating it, and analysing its feature importance. In Phase 2, I worked on the Gaussian Mixture Model (GMM) clustering and compared it with the K-Means results.
 
+**What I learned.** I learned how different clustering algorithms make different assumptions about the shape of the clusters, and how to compare them with metrics such as the Silhouette score and the Davies-Bouldin index. I also learned that a clustering result is only useful when its clusters are profiled and connected to the decision-support system.
+
+**Challenges.** Choosing the number of clusters was not straightforward, because the metrics did not always agree with each other and with how easy the groups were to interpret. Clustering also has no ground truth, so we judged the results through profiling and the comparison between the two algorithms.
+
+**Collaboration.** Agreeing on a shared interface (`assign_cluster` and `get_segment_info`) made it easy for the clustering work to be connected to the final pipeline.
 ## Dana
 In Phase 1, I was responsible for the preprocessing and data pipeline. I cleaned the dataset, scaled the features, split it into training and test sets, and produced `preprocessed_data.csv`, which the team used to train and compare the supervised models.
 
