@@ -29,6 +29,8 @@ _To be added by Dana._
 
 ## Nouf
 
+
+
 In Phase 1, I was responsible for the Logistic Regression model as part of the supervised learning component. I trained and evaluated the model, applied 5-fold cross-validation, performed hyperparameter tuning using GridSearchCV, and analyzed the model using evaluation metrics, the confusion matrix, ROC curve, coefficient interpretation, and misclassification analysis. This helped me understand not only how to train a classification model, but also how to evaluate its strengths, limitations, and suitability for a healthcare screening system.
 
 In Phase 2, I worked on the Generative AI component, mainly **Prompt Template 1 – Individual Patient Risk Briefing**. I designed the prompt structure, connected it to the `gpt-oss-20b` model through GroqCloud, and handled the API configuration securely using environment variables. I also tested the prompt on three different risk cases, saved the generated outputs, and refined the prompt rules after identifying unsupported medical recommendations in the initial responses.
@@ -37,7 +39,7 @@ In Phase 2, I worked on the Generative AI component, mainly **Prompt Template 1 
 
 **Challenges.** One of the main challenges in Phase 2 was preventing the Generative AI model from adding unsupported medical advice or treating cluster characteristics as if they applied directly to the individual patient. We addressed this by refining the prompt with stricter rules and testing it again. Another challenge was configuring the API securely and making sure the key was not exposed in the repository.
 
-**Collaboration.** I worked closely with the GenAI team to compare the two prompt templates and review their outputs. Coordination with the clustering and dashboard teams was also important because the prompt depends on outputs from both the supervised model and the clustering component.
+**Collaboration.** I worked closely with Dana on the Generative AI component, where we designed, tested, and compared the two prompt templates. I also coordinated with the rest of the team to make sure the GenAI prompt received the correct outputs from the supervised and clustering components for final integration.
 
 ## Lamia
 
